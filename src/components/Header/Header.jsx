@@ -39,7 +39,7 @@ export const Header = () => {
       // use Logo component
       <div className={styles.userContainer}>
         <p className={styles.userName}>Harry Potter</p>
-        // reuse Button component for 'Login / Logout' button
+        // reuse Button component for 'Logout' button
       </div>
     </div>
   );
