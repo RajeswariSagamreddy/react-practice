@@ -1,5 +1,5 @@
 import React from "react";
-
+import { Routes } from "react-router-dom";
 import styles from "./App.module.css";
 
 // Module 1:
@@ -13,7 +13,7 @@ import styles from "./App.module.css";
 // ** TASK DESCRIPTION ** - https://ebook.learn.epam.com/new-react-fundamentals/docs/module-2/home-task/components#add-the-router-to-the-app-component
 
 // Module 3:
-// * wrap your App with Redux Provider in src/index.js
+// * wrap your App + Router with Redux Provider in src/index.js
 // * remove 'mockedAuthorsList' and 'mockedCoursesList' constants amd import and their use throughout the project
 // * use selector from store/selectors.js to get user token from store
 // * get courses and authors from the server. Use courses/all and authors/all GET requests.
@@ -32,7 +32,9 @@ function App() {
   return (
     <div className={styles.wrapper}>
       {/* place Header component */}
-      <div className={styles.container}>{/* place other components */}</div>
+      <div className={styles.container}>
+        <Routes>{/* {pleace your Route(s) here} */}</Routes>
+      </div>
     </div>
   );
 }
