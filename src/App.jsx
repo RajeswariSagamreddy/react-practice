@@ -1,5 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import styles from "./App.module.css";
+import { Header } from "./components/Header/Header";
+import { mockedCoursesList, mockedAuthorsList } from "./constants.js";
+import { Courses } from "./components/Courses/Courses";
+import { CourseInfo } from "./components/CourseInfo/CourseInfo";
 
 // Module 1:
 // * use mockedAuthorsList and mockedCoursesList mocked data
@@ -10,7 +14,7 @@ import styles from "./App.module.css";
 // Module 2:
 // * use mockedAuthorsList and mockedCoursesList mocked data
 // * remove useState for selected courseId
-// * use hook useState for storing list of courses and authors 
+// * use hook useState for storing list of courses and authors
 // * import Routes and Route from 'react-router-dom'
 // * Add Routes to the container div (do not include Header to the Routes since header will not be changed with pages)
 // ** TASK DESCRIPTION ** - https://ebook.learn.epam.com/react-fundamentals/docs/module-2/home-task/components#add-the-router-to-the-app-component
@@ -31,11 +35,37 @@ import styles from "./App.module.css";
 
 function App() {
   // write your code here
+  const [selectedCourseId, setSelectedCourseId] = useState(null);
+
+  // Show course info when clicked
+  const showCourseInfoWhenClicked = (courseId) => {
+    setSelectedCourseId(courseId.id); // Set the courseId to show CourseInfo
+  };
+
+  // Go back to the courses list
+  const onBack = () => {
+    setSelectedCourseId(null); // Reset the selectedCourseId
+  };
 
   return (
     <div className={styles.wrapper}>
-      {/* place Header component */}
-      <div className={styles.container}>{/* place other components */}</div>
+      <Header />
+      <div className={styles.container}>
+        {!selectedCourseId ? (
+          <Courses
+            coursesList={mockedCoursesList}
+            authorsList={mockedAuthorsList}
+            handleShowCourse={showCourseInfoWhenClicked}
+          />
+        ) : (
+          <CourseInfo
+            coursesList={mockedCoursesList}
+            authorsList={mockedAuthorsList}
+            onBack={onBack}
+            showCourseId={selectedCourseId}
+          />
+        )}
+      </div>
     </div>
   );
 }

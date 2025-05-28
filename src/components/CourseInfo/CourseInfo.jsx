@@ -27,6 +27,7 @@ import React from "react";
 import { formatCreationDate, getCourseDuration } from "../../helpers";
 
 import styles from "./styles.module.css";
+import { Button } from "../../common/Button/Button";
 
 // props description
 // * 'coursesList' - list of all courses. You need it to get chosen course from the list
@@ -39,7 +40,9 @@ export const CourseInfo = ({
   showCourseId,
 }) => {
   // write your code here
-
+  const courseInfo = () => {
+    return coursesList.find((course) => course.id === showCourseId);
+  };
   return (
     <div className={styles.container} data-testid="courseInfo">
       <h1>Course title</h1>
@@ -48,27 +51,29 @@ export const CourseInfo = ({
         <div>
           <p>
             <b>ID: </b>
-            id
+            <span>{courseInfo.id}</span>
           </p>
           <p>
             <b>Duration: </b>
-            duration (use getCourseDuration)
+            <span>{getCourseDuration(courseInfo.duration)}</span>
           </p>
           <p>
             <b>Created: </b>
-            creation date (use formatCreationDate)
+            <span>{formatCreationDate(courseInfo.creationDate)}</span>
           </p>
           <div>
             <b>Authors</b>
             <ul className={styles.authorsList}>
-              //use '.map' to render authors list with 'li' tag
+              {courseInfo.authors.map((author) => (
+                <li>{author}</li>
+              ))}
             </ul>
           </div>
         </div>
       </div>
-      // Module 1: reuse Button component for 'onBack' functionality // Module
-      2: use 'react-router-dom' 'Link' component for button 'Back' and remove
-      'onBack' prop
+      <Button buttonText={BACK} handleClick={onBack} data-testid="onBack" />
+      // Module 2: use 'react-router-dom' 'Link' component for button 'Back' and
+      remove 'onBack' prop
     </div>
   );
 };
