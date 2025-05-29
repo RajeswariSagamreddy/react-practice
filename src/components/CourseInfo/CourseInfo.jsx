@@ -71,9 +71,9 @@ export const CourseInfo = ({
           </div>
         </div>
       </div>
-      <Button buttonText={BACK} handleClick={onBack} data-testid="onBack" />
-      // Module 2: use 'react-router-dom' 'Link' component for button 'Back' and
-      remove 'onBack' prop
+      <Button buttonText="BACK" handleClick={onBack} data-testid="onBack" />
+      {/*       // Module 2: use 'react-router-dom' 'Link' component for button 'Back' and */}
+      {/*       remove 'onBack' prop */}
     </div>
   );
 };

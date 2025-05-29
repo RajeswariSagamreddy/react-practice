@@ -17,7 +17,7 @@ export const Button = ({
     onClick={handleClick}
     data-testid={dataTestId}
   >
-    <img src={icon} />
+    <img src={icon} alt="" />
     {buttonText}
   </button>
 );
