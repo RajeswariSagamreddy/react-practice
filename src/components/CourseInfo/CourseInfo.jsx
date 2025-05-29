@@ -40,14 +40,28 @@ export const CourseInfo = ({
   showCourseId,
 }) => {
   // write your code here
-  const courseInfo = () => {
-    return coursesList.find((course) => course.id === showCourseId);
+  const courseInfo =  coursesList.find((course) => course.id === showCourseId);
+
+  const getAuthorNames = (authorIds) => {
+    return authorIds.map(
+      (id) => authorsList.find((author) => author.id === id)?.name || "Unknown"
+    );
   };
+
+  if (!courseInfo) {
+      return (
+        <div className={styles.container} data-testid="courseInfo">
+          <h1>Course Not Found</h1>
+          <Button buttonText="BACK" handleClick={onBack} data-testid="onBack" />
+        </div>
+      );
+    }
+
   return (
     <div className={styles.container} data-testid="courseInfo">
-      <h1>Course title</h1>
+      <h1>{courseInfo.title}</h1>
       <div className={styles.courseInfo}>
-        <p className={styles.description}>Course description</p>
+        <p className={styles.description}>{courseInfo.description}</p>
         <div>
           <p>
             <b>ID: </b>
@@ -64,8 +78,8 @@ export const CourseInfo = ({
           <div>
             <b>Authors</b>
             <ul className={styles.authorsList}>
-              {courseInfo.authors.map((author) => (
-                <li>{author}</li>
+              {getAuthorNames(courseInfo.authors).map((authorName, index) => (
+                  <li key={index}>{authorName}</li>
               ))}
             </ul>
           </div>

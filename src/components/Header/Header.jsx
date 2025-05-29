@@ -34,8 +34,8 @@ import { Logo } from "./components/Logo/Logo";
 //   ** Header should have logo and user's name.
 
 export const Header = () => {
-  const handleClick = () => {
-    console.log("button clicked");
+  const logoutClick = () => {
+    console.log("logout button clicked");
   };
   return (
     <div className={styles.headerContainer}>
@@ -44,7 +44,7 @@ export const Header = () => {
         <p className={styles.userName}>Harry Potter</p>
         <Button
           buttonText="LOGOUT"
-          handleClick={handleClick}
+          handleClick={logoutClick}
           data-testid="logout-button"
         />
       </div>
