@@ -1,7 +1,10 @@
 import React from "react";
 import ReactDOM from "react-dom";
+import { BrowserRouter } from "react-router-dom";
+import { Provider } from 'react-redux';
 import App from "./App";
 import "./index.css";
+import { store } from "./store/index";
 
 // Module 2:
 // * import BrowserRouter from 'react-router-dom'
@@ -12,4 +15,10 @@ import "./index.css";
 // * wrap your App + Browser with Redux Provider in src/index.js
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(<App />);
+root.render(
+//    <Provider store={store}>
+      <BrowserRouter>
+            <App />
+      </BrowserRouter>
+//    </Provider>
+);

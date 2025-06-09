@@ -1,8 +1,13 @@
 import React from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { useNavigate } from 'react-router-dom';
 
 import styles from "./styles.module.css";
 import { Button } from "../../common/Button/Button";
 import { Logo } from "./components/Logo/Logo";
+import { store } from "../../store/index";
+// import { removeUserData } from "../../store/slices/userSlice";
+// import { getUserTokenSelector, getUserNameSelector } from '../../store/selectors';
 
 // Module 1:
 // * add Logo and Button components
@@ -34,20 +39,31 @@ import { Logo } from "./components/Logo/Logo";
 //   ** Header should have logo and user's name.
 
 export const Header = () => {
+//     const state = store.getState();
+  const authToken = localStorage.getItem("token");
+  const loggedInUserName = "Harry Potter";
+  const navigate = useNavigate();
+//   const dispatch = useDispatch();
   const logoutClick = () => {
     console.log("logout button clicked");
+//     dispatch(removeUserData());
+    localStorage.removeItem("token");
+    navigate("/login");
   };
+
   return (
     <div className={styles.headerContainer}>
       <Logo />
+      {authToken && (
       <div className={styles.userContainer}>
-        <p className={styles.userName}>Harry Potter</p>
-        <Button
+        <p className={styles.userName}>{loggedInUserName}</p>
+         <Button
           buttonText="LOGOUT"
           handleClick={logoutClick}
           data-testid="logout-button"
         />
       </div>
+      )}
     </div>
   );
 };

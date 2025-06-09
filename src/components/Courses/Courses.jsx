@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from 'react-router-dom';
 
 import styles from "./styles.module.css";
 import { CourseCard } from "./components/CourseCard/CourseCard";
@@ -34,7 +35,7 @@ import { Button } from "../../common/Button/Button";
 //   ** Courses should display amount of CourseCard equal length of courses array.
 //   ** CourseForm should be shown after a click on the "Add new course" button.
 
-export const Courses = ({ coursesList, authorsList, handleShowCourse }) => {
+export const Courses = ({ coursesList, authorsList }) => {
   // write your code here
 
   // for EmptyCourseList component container use data-testid="emptyContainer" attribute
@@ -45,17 +46,18 @@ export const Courses = ({ coursesList, authorsList, handleShowCourse }) => {
   return (
     <>
       <div className={styles.panel}>
-        <Button
-          buttonText="ADD NEW COURSE"
-          handleClick={addCourse}
-          data-testid="addCourse"
-        />
+        <Link to="/courses/add">
+            <Button
+              buttonText="ADD NEW COURSE"
+              handleClick={addCourse}
+              data-testid="addCourse"
+            />
+        </Link>
       </div>
-      {coursesList.map((course) => (
+      {coursesList.map((course, index) => (
         <CourseCard
           course={course}
-          handleShowCourse={handleShowCourse}
-          authorsList={authorsList}
+          authorsList={authorsList} key={index}
         />
       ))}
     </>

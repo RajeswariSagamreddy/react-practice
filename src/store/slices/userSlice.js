@@ -11,8 +11,21 @@ export const userSlice = createSlice({
   name: "user",
   initialState,
   reducers: {
-    // setUserData:
-    // removeUserData:
+     setUserData: (state, action) => {
+           const { name, email, token } = action.payload;
+           state.isAuth = true; // Mark user as authenticated
+           state.name = name; // Store user's name
+           state.email = email; // Store user's email
+           state.token = token; // Store token in the state
+           localStorage.setItem("token", token); // Save token to localStorage
+     },
+     removeUserData: (state) => {
+           state.isAuth = false; // Mark user as not authenticated
+           state.name = ""; // Clear user's name
+           state.email = ""; // Clear user's email
+           state.token = null; // Clear the token
+           localStorage.removeItem("token"); // Remove token from localStorage
+     },
   },
 });
 

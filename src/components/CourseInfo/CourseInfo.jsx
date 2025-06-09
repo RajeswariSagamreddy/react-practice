@@ -23,9 +23,9 @@
 // * use selectors from store/selectors.js to get coursesList, authorsList from store
 
 import React from "react";
+import { Link, useParams } from 'react-router-dom';
 
 import { formatCreationDate, getCourseDuration } from "../../helpers";
-
 import styles from "./styles.module.css";
 import { Button } from "../../common/Button/Button";
 
@@ -36,12 +36,9 @@ import { Button } from "../../common/Button/Button";
 export const CourseInfo = ({
   coursesList,
   authorsList,
-  onBack,
-  showCourseId,
 }) => {
-  // write your code here
-  const courseInfo =  coursesList.find((course) => course.id === showCourseId);
-
+  const { courseId } = useParams();
+  const courseInfo =  coursesList.find((course) => course.id === courseId);
   const getAuthorNames = (authorIds) => {
     return authorIds.map(
       (id) => authorsList.find((author) => author.id === id)?.name || "Unknown"
@@ -52,7 +49,9 @@ export const CourseInfo = ({
       return (
         <div className={styles.container} data-testid="courseInfo">
           <h1>Course Not Found</h1>
-          <Button buttonText="BACK" handleClick={onBack} data-testid="onBack" />
+          <Link to="/courses">
+             <Button buttonText="BACK" handleClick={onBack} data-testid="onBack" />
+          </Link>
         </div>
       );
     }
@@ -85,9 +84,9 @@ export const CourseInfo = ({
           </div>
         </div>
       </div>
-      <Button buttonText="BACK" handleClick={onBack} data-testid="onBack" />
-      {/*       // Module 2: use 'react-router-dom' 'Link' component for button 'Back' and */}
-      {/*       remove 'onBack' prop */}
+      <Link to="/courses">
+        BACK
+      </Link>
     </div>
   );
 };

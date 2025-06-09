@@ -36,6 +36,7 @@
 //   ** CourseCard should display created date in the correct format.
 
 import React from "react";
+import { Link } from "react-router-dom";
 
 import { getCourseDuration, formatCreationDate } from "../../../../helpers";
 
@@ -45,7 +46,7 @@ import editIcon from "../../../../assets/editButtonIcon.svg";
 import styles from "./styles.module.css";
 import { Button } from "../../../../common/Button/Button";
 
-export const CourseCard = ({ course, handleShowCourse, authorsList }) => {
+export const CourseCard = ({ course, authorsList }) => {
   const showCourse = () => {
     console.log("show course button clicked");
   };
@@ -89,11 +90,13 @@ export const CourseCard = ({ course, handleShowCourse, authorsList }) => {
           <span>{formatCreationDate(course.creationDate)}</span>
         </p>
         <div className={styles.buttonsContainer}>
-          <Button
-            buttonText="SHOW COURSE"
-            handleClick={showCourse}
-            data-testid="show-course-button"
-          />
+          <Link to={`/courses/${course.id}`}>
+              <Button
+                buttonText="SHOW COURSE"
+                handleClick={showCourse}
+                data-testid={`show-course-button-${course.id}`}
+              />
+          </Link>
           <Button
             buttonText=""
             handleClick={deleteCourse}
