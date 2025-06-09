@@ -91,11 +91,11 @@ export const CourseCard = ({ course, authorsList }) => {
         </p>
         <div className={styles.buttonsContainer}>
           <Link to={`/courses/${course.id}`}>
-              <Button
-                buttonText="SHOW COURSE"
-                handleClick={showCourse}
-                data-testid={`show-course-button-${course.id}`}
-              />
+            <Button
+              buttonText="SHOW COURSE"
+              handleClick={showCourse}
+              data-testid={`show-course-button-${course.id}`}
+            />
           </Link>
           <Button
             buttonText=""

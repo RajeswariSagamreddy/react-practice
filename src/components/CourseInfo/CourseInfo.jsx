@@ -23,7 +23,7 @@
 // * use selectors from store/selectors.js to get coursesList, authorsList from store
 
 import React from "react";
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams } from "react-router-dom";
 
 import { formatCreationDate, getCourseDuration } from "../../helpers";
 import styles from "./styles.module.css";
@@ -33,12 +33,9 @@ import { Button } from "../../common/Button/Button";
 // * 'coursesList' - list of all courses. You need it to get chosen course from the list
 // * 'authorsList' - list of all authors. You need it to get authors' names for chosen course
 // * 'showCourseId' - id of chosen course. Use it to find needed course on the 'coursesList'.
-export const CourseInfo = ({
-  coursesList,
-  authorsList,
-}) => {
+export const CourseInfo = ({ coursesList, authorsList }) => {
   const { courseId } = useParams();
-  const courseInfo =  coursesList.find((course) => course.id === courseId);
+  const courseInfo = coursesList.find((course) => course.id === courseId);
   const getAuthorNames = (authorIds) => {
     return authorIds.map(
       (id) => authorsList.find((author) => author.id === id)?.name || "Unknown"
@@ -46,15 +43,15 @@ export const CourseInfo = ({
   };
 
   if (!courseInfo) {
-      return (
-        <div className={styles.container} data-testid="courseInfo">
-          <h1>Course Not Found</h1>
-          <Link to="/courses">
-             <Button buttonText="BACK" handleClick={onBack} data-testid="onBack" />
-          </Link>
-        </div>
-      );
-    }
+    return (
+      <div className={styles.container} data-testid="courseInfo">
+        <h1>Course Not Found</h1>
+        <Link to="/courses">
+          <Button buttonText="BACK" handleClick={onBack} data-testid="onBack" />
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.container} data-testid="courseInfo">
@@ -78,15 +75,13 @@ export const CourseInfo = ({
             <b>Authors</b>
             <ul className={styles.authorsList}>
               {getAuthorNames(courseInfo.authors).map((authorName, index) => (
-                  <li key={index}>{authorName}</li>
+                <li key={index}>{authorName}</li>
               ))}
             </ul>
           </div>
         </div>
       </div>
-      <Link to="/courses">
-        BACK
-      </Link>
+      <Link to="/courses">BACK</Link>
     </div>
   );
 };

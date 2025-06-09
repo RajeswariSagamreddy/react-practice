@@ -56,7 +56,13 @@ import { CreateAuthor } from "./components/CreateAuthor/CreateAuthor";
 import { AuthorItem } from "./components/AuthorItem/AuthorItem";
 import { useNavigate } from "react-router-dom";
 
-export const CourseForm = ({ authorsList, setAuthorsList, coursesList, createCourse, createAuthor }) => {
+export const CourseForm = ({
+  authorsList,
+  setAuthorsList,
+  coursesList,
+  createCourse,
+  createAuthor,
+}) => {
   const [formData, setFormData] = useState({
     titleInput: "",
     descriptionTextArea: "",
@@ -81,7 +87,11 @@ export const CourseForm = ({ authorsList, setAuthorsList, coursesList, createCou
     if (!formData.descriptionTextArea.trim()) {
       newErrors.descriptionTextArea = "Description is required";
     }
-    if (!formData.durationInput.trim() || isNaN(formData.durationInput) || parseInt(formData.durationInput) <= 0) {
+    if (
+      !formData.durationInput.trim() ||
+      isNaN(formData.durationInput) ||
+      parseInt(formData.durationInput) <= 0
+    ) {
       newErrors.durationInput = "Duration must be a positive number";
     }
     setErrors(newErrors);
@@ -91,7 +101,9 @@ export const CourseForm = ({ authorsList, setAuthorsList, coursesList, createCou
   const formatDuration = (minutes) => {
     const hours = Math.floor(minutes / 60);
     const mins = minutes % 60;
-    return `${hours.toString().padStart(2, "0")}:${mins.toString().padStart(2, "0")}`;
+    return `${hours.toString().padStart(2, "0")}:${mins
+      .toString()
+      .padStart(2, "0")}`;
   };
 
   const onCreateAuthor = (author) => {
@@ -140,19 +152,25 @@ export const CourseForm = ({ authorsList, setAuthorsList, coursesList, createCou
           onChange={(value) => handleChange("titleInput", value)}
           data-testid="titleInput"
         />
-        {errors.titleInput && <p style={{ color: "red" }}>{errors.titleInput}</p>}
+        {errors.titleInput && (
+          <p style={{ color: "red" }}>{errors.titleInput}</p>
+        )}
 
         <label>
           Description
           <textarea
             className={styles.description}
             value={formData.descriptionTextArea}
-            onChange={(e) => handleChange("descriptionTextArea", e.target.value)}
+            onChange={(e) =>
+              handleChange("descriptionTextArea", e.target.value)
+            }
             placeholder="Enter description"
             data-testid="descriptionTextArea"
           />
         </label>
-        {errors.descriptionTextArea && <p style={{ color: "red" }}>{errors.descriptionTextArea}</p>}
+        {errors.descriptionTextArea && (
+          <p style={{ color: "red" }}>{errors.descriptionTextArea}</p>
+        )}
 
         <div className={styles.infoWrapper}>
           <div>
@@ -164,8 +182,15 @@ export const CourseForm = ({ authorsList, setAuthorsList, coursesList, createCou
                 onChange={(value) => handleChange("durationInput", value)}
                 data-testid="durationInput"
               />
-              {errors.durationInput && <p style={{ color: "red" }}>{errors.durationInput}</p>}
-              <p>Duration: {formData.durationInput ? formatDuration(parseInt(formData.durationInput)) : "00:00"}</p>
+              {errors.durationInput && (
+                <p style={{ color: "red" }}>{errors.durationInput}</p>
+              )}
+              <p>
+                Duration:{" "}
+                {formData.durationInput
+                  ? formatDuration(parseInt(formData.durationInput))
+                  : "00:00"}
+              </p>
             </div>
 
             <h2>Authors</h2>
@@ -199,8 +224,14 @@ export const CourseForm = ({ authorsList, setAuthorsList, coursesList, createCou
         </div>
 
         <div className={styles.buttonsContainer}>
-          <Button buttonText="Create/Update Course" handleClick={handleSubmit} />
-          <Button buttonText="Cancel" handleClick={() => navigate("/courses")} />
+          <Button
+            buttonText="Create/Update Course"
+            handleClick={handleSubmit}
+          />
+          <Button
+            buttonText="Cancel"
+            handleClick={() => navigate("/courses")}
+          />
         </div>
       </form>
     </div>

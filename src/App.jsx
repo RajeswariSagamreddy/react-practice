@@ -38,13 +38,15 @@ import { Login } from "./components/Login/Login";
 // * get authorized user info by 'user/me' GET request if 'localStorage' contains token
 
 function App() {
-    const [isLoggedIn, setIsLoggedIn] = useState(() => !!localStorage.getItem('token'));
-    const [coursesList, setCoursesList] = useState(mockedCoursesList);
-    const [authorsList, setAuthorsList] = useState(mockedAuthorsList);
-    const createCourse = (course) => {
-        setCoursesList((prevCourses) => [...prevCourses, course]);
-        console.log("New course added:", course);
-    };
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    () => !!localStorage.getItem("token")
+  );
+  const [coursesList, setCoursesList] = useState(mockedCoursesList);
+  const [authorsList, setAuthorsList] = useState(mockedAuthorsList);
+  const createCourse = (course) => {
+    setCoursesList((prevCourses) => [...prevCourses, course]);
+    console.log("New course added:", course);
+  };
 
   const createAuthor = (authorName) => {
     const newAuthor = {
@@ -59,12 +61,31 @@ function App() {
     <div className={styles.wrapper}>
       <Header />
       <Routes>
-        <Route path='/' element={<Login />} />
-        <Route path='/registration' element={<Registration />} />
-        <Route path='/login' element={<Login />} />
-        <Route path="/courses" element={<Courses coursesList={coursesList} authorsList={authorsList}/>} />
-        <Route path="/courses/:courseId" element={<CourseInfo coursesList={coursesList} authorsList={authorsList}/>} />
-        <Route path="/courses/add" element={<CourseForm authorsList={authorsList} createCourse={createCourse} createAuthor={createAuthor} />} />
+        <Route path="/" element={<Login />} />
+        <Route path="/registration" element={<Registration />} />
+        <Route path="/login" element={<Login />} />
+        <Route
+          path="/courses"
+          element={
+            <Courses coursesList={coursesList} authorsList={authorsList} />
+          }
+        />
+        <Route
+          path="/courses/:courseId"
+          element={
+            <CourseInfo coursesList={coursesList} authorsList={authorsList} />
+          }
+        />
+        <Route
+          path="/courses/add"
+          element={
+            <CourseForm
+              authorsList={authorsList}
+              createCourse={createCourse}
+              createAuthor={createAuthor}
+            />
+          }
+        />
       </Routes>
     </div>
   );

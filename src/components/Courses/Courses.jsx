@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 
 import styles from "./styles.module.css";
 import { CourseCard } from "./components/CourseCard/CourseCard";
@@ -47,18 +47,15 @@ export const Courses = ({ coursesList, authorsList }) => {
     <>
       <div className={styles.panel}>
         <Link to="/courses/add">
-            <Button
-              buttonText="ADD NEW COURSE"
-              handleClick={addCourse}
-              data-testid="addCourse"
-            />
+          <Button
+            buttonText="ADD NEW COURSE"
+            handleClick={addCourse}
+            data-testid="addCourse"
+          />
         </Link>
       </div>
       {coursesList.map((course, index) => (
-        <CourseCard
-          course={course}
-          authorsList={authorsList} key={index}
-        />
+        <CourseCard course={course} authorsList={authorsList} key={index} />
       ))}
     </>
   );

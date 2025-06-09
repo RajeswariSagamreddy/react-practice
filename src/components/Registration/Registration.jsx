@@ -12,59 +12,59 @@
 
 import React, { useState } from "react";
 import styles from "./styles.module.css";
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link } from "react-router-dom";
 import { createUser } from "../../services";
 import { Input } from "../../common/Input/Input";
 import { Button } from "../../common/Button/Button";
 
 export const Registration = () => {
   const [formData, setFormData] = useState({
-      name: '',
-      email: '',
-      password: ''
-   });
-   const [errors, setErrors] = useState({});
-   const navigate = useNavigate();
-   const handleChange = (fieldName, value) => {
-      setFormData((prevData) => ({
-        ...prevData,
-        [fieldName]: value,
-      }));
-   };
+    name: "",
+    email: "",
+    password: "",
+  });
+  const [errors, setErrors] = useState({});
+  const navigate = useNavigate();
+  const handleChange = (fieldName, value) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      [fieldName]: value,
+    }));
+  };
 
-   const validate = () => {
-       const newErrors = {};
+  const validate = () => {
+    const newErrors = {};
 
-       if (!formData.name) {
-         newErrors.name = 'Name is required';
-       }
+    if (!formData.name) {
+      newErrors.name = "Name is required";
+    }
 
-       if (!formData.email) {
-         newErrors.email = 'Email is required';
-       } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-         newErrors.email = 'Email is invalid';
-       }
+    if (!formData.email) {
+      newErrors.email = "Email is required";
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      newErrors.email = "Email is invalid";
+    }
 
-       if (!formData.password) {
-         newErrors.password = 'Password is required';
-       } else if (formData.password.length < 6) {
-         newErrors.password = 'Password must be at least 6 characters';
-       }
+    if (!formData.password) {
+      newErrors.password = "Password is required";
+    } else if (formData.password.length < 6) {
+      newErrors.password = "Password must be at least 6 characters";
+    }
 
-       return newErrors;
-   };
+    return newErrors;
+  };
 
   const handleSubmit = async (e) => {
-      e.preventDefault();
-      const validationErrors = validate();
-      if (Object.keys(validationErrors).length === 0) {
-        console.log('Form submitted successfully:', formData);
-        const data = await createUser(formData);
-        localStorage.setItem('token', data.token);
-        navigate("/login");
-      } else {
-        setErrors(validationErrors);
-      }
+    e.preventDefault();
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length === 0) {
+      console.log("Form submitted successfully:", formData);
+      const data = await createUser(formData);
+      localStorage.setItem("token", data.token);
+      navigate("/login");
+    } else {
+      setErrors(validationErrors);
+    }
   };
 
   return (
@@ -72,13 +72,32 @@ export const Registration = () => {
       <h1>Registration</h1>
       <div className={styles.formContainer}>
         <form onSubmit={handleSubmit}>
-            <Input placeholderText="Input Text" labelText="Name" onChange={(value) => handleChange("name", value)} data-testid="name"/>
-            {errors.name && <p style={{ color: 'red' }}>{errors.name}</p>}
-            <Input placeholderText="Input Text" labelText="Email" onChange={(value) => handleChange("email", value)} data-testid="email"/>
-            {errors.email && <p style={{ color: 'red' }}>{errors.email}</p>}
-            <Input placeholderText="Input Text" labelText="Password" onChange={(value) => handleChange("password", value)} data-testid="password"/>
-            {errors.password && <p style={{ color: 'red' }}>{errors.password}</p>}
-            <Button buttonText="Login" handleClick={handleSubmit} data-testid="login"/>
+          <Input
+            placeholderText="Input Text"
+            labelText="Name"
+            onChange={(value) => handleChange("name", value)}
+            data-testid="name"
+          />
+          {errors.name && <p style={{ color: "red" }}>{errors.name}</p>}
+          <Input
+            placeholderText="Input Text"
+            labelText="Email"
+            onChange={(value) => handleChange("email", value)}
+            data-testid="email"
+          />
+          {errors.email && <p style={{ color: "red" }}>{errors.email}</p>}
+          <Input
+            placeholderText="Input Text"
+            labelText="Password"
+            onChange={(value) => handleChange("password", value)}
+            data-testid="password"
+          />
+          {errors.password && <p style={{ color: "red" }}>{errors.password}</p>}
+          <Button
+            buttonText="Login"
+            handleClick={handleSubmit}
+            data-testid="login"
+          />
         </form>
         <p>
           If you have an account you may&nbsp; <Link to="/login">Login</Link>

@@ -15,25 +15,28 @@ import styles from "./styles.module.css";
 import { Input } from "../../../../common/Input/Input";
 import { Button } from "../../../../common/Button/Button";
 
-export const CreateAuthor = ({onCreateAuthor}) => {
-  const [authorName, setAuthorName] = useState('');
+export const CreateAuthor = ({ onCreateAuthor }) => {
+  const [authorName, setAuthorName] = useState("");
 
   const handleCreateAuthor = () => {
-      if (!authorName.trim()) {
-            alert('Please enter an author name.');
-            return;
-      }
-      const newAuthor = onCreateAuthor({ name: authorName });
-      setAuthorName('');
-      console.log("Returned author info:", newAuthor);
+    if (!authorName.trim()) {
+      alert("Please enter an author name.");
+      return;
+    }
+    const newAuthor = onCreateAuthor({ name: authorName });
+    setAuthorName("");
+    console.log("Returned author info:", newAuthor);
   };
 
   return (
     <div className={styles.newAuthorContainer}>
       <h2>Author Name</h2>
-      <Input data-testid="createAuthorInput"
-         placeholderText="Input Text" labelText="Author Name"
-         onChange={(e) => setAuthorName(e.target.value)}/>
+      <Input
+        data-testid="createAuthorInput"
+        placeholderText="Input Text"
+        labelText="Author Name"
+        onChange={(e) => setAuthorName(e.target.value)}
+      />
       <Button
         buttonText="CREATE AUTHOR"
         handleClick={handleCreateAuthor}
