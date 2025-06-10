@@ -51,7 +51,7 @@ import React, { useState } from "react";
 import styles from "./styles.module.css";
 import { Input } from "../../common/Input/Input";
 import { Button } from "../../common/Button/Button";
-import { getCourseDuration, formatCreationDate } from "../../helpers";
+import { formatCreationDate } from "../../helpers";
 import { CreateAuthor } from "./components/CreateAuthor/CreateAuthor";
 import { AuthorItem } from "./components/AuthorItem/AuthorItem";
 import { useNavigate } from "react-router-dom";

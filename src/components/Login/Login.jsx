@@ -19,14 +19,14 @@
 // * use 'setUserData' from 'userSlice.js' to add user's data to store. (DO NOT use 'user/me' [GET] request)
 
 import React, { useState } from "react";
-import { useDispatch } from "react-redux";
+// import { useDispatch } from "react-redux";
 import { useNavigate, Link } from "react-router-dom";
 
 import styles from "./styles.module.css";
 import { login } from "../../services";
 import { Input } from "../../common/Input/Input";
 import { Button } from "../../common/Button/Button";
-import { setUserData } from "../../store/slices/userSlice";
+// import { setUserData } from "../../store/slices/userSlice";
 
 export const Login = () => {
   const [formData, setFormData] = useState({

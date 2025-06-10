@@ -38,9 +38,9 @@ import { Login } from "./components/Login/Login";
 // * get authorized user info by 'user/me' GET request if 'localStorage' contains token
 
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    () => !!localStorage.getItem("token")
-  );
+  //   const [isLoggedIn, setIsLoggedIn] = useState(
+  //     () => !!localStorage.getItem("token")
+  //   );
   const [coursesList, setCoursesList] = useState(mockedCoursesList);
   const [authorsList, setAuthorsList] = useState(mockedAuthorsList);
   const createCourse = (course) => {

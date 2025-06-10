@@ -27,7 +27,7 @@ import { Link, useParams } from "react-router-dom";
 
 import { formatCreationDate, getCourseDuration } from "../../helpers";
 import styles from "./styles.module.css";
-import { Button } from "../../common/Button/Button";
+// import { Button } from "../../common/Button/Button";
 
 // props description
 // * 'coursesList' - list of all courses. You need it to get chosen course from the list
@@ -47,7 +47,12 @@ export const CourseInfo = ({ coursesList, authorsList }) => {
       <div className={styles.container} data-testid="courseInfo">
         <h1>Course Not Found</h1>
         <Link to="/courses">
-          <Button buttonText="BACK" handleClick={onBack} data-testid="onBack" />
+          BACK
+          {/*           <Button */}
+          {/*             buttonText="BACK" */}
+          {/*             handleClick={handleClick} */}
+          {/*             data-testid="onBack" */}
+          {/*           /> */}
         </Link>
       </div>
     );

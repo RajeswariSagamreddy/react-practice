@@ -27,40 +27,40 @@ export const login = async (data) => {
 
 export const getCourses = async () => {
   // write your code here
-  return await response.json();
+  //  return await response.json();
 };
 
 export const getAuthors = async () => {
   // write your code here
-  return await response.json();
+  //return await response.json();
 };
 
 export const getCurrentUser = async () => {
   // write your code here
-  return await response.json();
+  //  return await response.json();
 };
 
 export const updateCourseService = async () => {
   // write your code here
-  return await response.json();
+  //  return await response.json();
 };
 
 export const logout = async () => {
   // write your code here
-  return await response.json();
+  //  return await response.json();
 };
 
 export const deleteCourseService = async () => {
   // write your code here
-  return await response.json();
+  //  return await response.json();
 };
 
 export const createCourse = async () => {
   // write your code here
-  return await response.json();
+  //  return await response.json();
 };
 
 export const createAuthor = async () => {
   // write your code here
-  return await response.json();
+  //  return await response.json();
 };
