@@ -22,27 +22,55 @@ export const login = async (data) => {
       "Content-Type": "application/json",
     },
   });
+  if (!response.ok) {
+    throw new Error("Network Error");
+  }
   return await response.json();
 };
 
 export const getCourses = async () => {
   // write your code here
-  //  return await response.json();
+  const response = await fetch("http://localhost:4000/courses/all", {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  return await response.json();
 };
 
 export const getAuthors = async () => {
   // write your code here
-  //return await response.json();
+  const response = await fetch("http://localhost:4000/authors/all", {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  return await response.json();
 };
 
 export const getCurrentUser = async () => {
   // write your code here
-  //  return await response.json();
+  const response = await fetch("http://localhost:4000/users/me", {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  return await response.json();
 };
 
-export const updateCourseService = async () => {
+export const updateCourseService = async (courseId, courseData) => {
   // write your code here
-  //  return await response.json();
+  const response = await fetch("http://localhost:4000/courses/{courseId}", {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(courseData),
+  });
+  return await response.json();
 };
 
 export const logout = async () => {
@@ -50,17 +78,37 @@ export const logout = async () => {
   //  return await response.json();
 };
 
-export const deleteCourseService = async () => {
+export const deleteCourseService = async (courseId) => {
   // write your code here
-  //  return await response.json();
+  const response = await fetch("http://localhost:4000/courses/{courseId}", {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  return await response.json();
 };
 
-export const createCourse = async () => {
+export const createCourse = async (courseData) => {
   // write your code here
-  //  return await response.json();
+  const response = await fetch("http://localhost:4000/courses/add", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(courseData),
+  });
+  return await response.json();
 };
 
-export const createAuthor = async () => {
+export const createAuthor = async (authorData) => {
   // write your code here
-  //  return await response.json();
+  const response = await fetch("http://localhost:4000/authors/add", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(authorData),
+  });
+  return await response.json();
 };

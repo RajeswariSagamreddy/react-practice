@@ -56,13 +56,7 @@ import { CreateAuthor } from "./components/CreateAuthor/CreateAuthor";
 import { AuthorItem } from "./components/AuthorItem/AuthorItem";
 import { useNavigate } from "react-router-dom";
 
-export const CourseForm = ({
-  authorsList,
-  setAuthorsList,
-  coursesList,
-  createCourse,
-  createAuthor,
-}) => {
+export const CourseForm = ({ setAuthorsList, coursesList }) => {
   const [formData, setFormData] = useState({
     titleInput: "",
     descriptionTextArea: "",
@@ -129,12 +123,10 @@ export const CourseForm = ({
     if (!validate()) return;
 
     const newCourse = {
-      id: Date.now().toString(),
       title: formData.titleInput,
       description: formData.descriptionTextArea,
       duration: formatDuration(parseInt(formData.durationInput)),
       authors: selectedAuthors,
-      creationDate: formatCreationDate(new Date()),
     };
 
     createCourse(newCourse);

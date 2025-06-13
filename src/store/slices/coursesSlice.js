@@ -6,9 +6,13 @@ export const coursesSlice = createSlice({
   name: "courses",
   initialState,
   reducers: {
-    // setCourses:
+    setCourses: (state, action) => {
+      return action.payload;
+    },
     // saveCourse:
-    // deleteCourse:
+    deleteCourse: (state, action) => {
+      return state.filter((course) => course.id !== action.payload); // Remove course with matching ID
+    },
     // updateCourse:
   },
 });

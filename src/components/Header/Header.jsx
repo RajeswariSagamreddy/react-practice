@@ -1,13 +1,16 @@
 import React from "react";
-// import { useSelector, useDispatch } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 import styles from "./styles.module.css";
 import { Button } from "../../common/Button/Button";
 import { Logo } from "./components/Logo/Logo";
-// import { store } from "../../store/index";
-// import { removeUserData } from "../../store/slices/userSlice";
-// import { getUserTokenSelector, getUserNameSelector } from '../../store/selectors';
+import store from "../../store/index";
+import { removeUserData } from "../../store/slices/userSlice";
+import {
+  getUserTokenSelector,
+  getUserNameSelector,
+} from "../../store/selectors";
 
 // Module 1:
 // * add Logo and Button components
@@ -39,14 +42,14 @@ import { Logo } from "./components/Logo/Logo";
 //   ** Header should have logo and user's name.
 
 export const Header = () => {
-  //     const state = store.getState();
+  const state = store.getState();
   const authToken = localStorage.getItem("token");
-  const loggedInUserName = "Harry Potter";
+  const loggedInUserName = useSelector(getUserNameSelector);
   const navigate = useNavigate();
-  //   const dispatch = useDispatch();
+  const dispatch = useDispatch();
   const logoutClick = () => {
     console.log("logout button clicked");
-    //     dispatch(removeUserData());
+    dispatch(removeUserData());
     localStorage.removeItem("token");
     navigate("/login");
   };

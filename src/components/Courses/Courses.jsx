@@ -1,9 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 import styles from "./styles.module.css";
 import { CourseCard } from "./components/CourseCard/CourseCard";
 import { Button } from "../../common/Button/Button";
+import { getAuthorsSelector, getCoursesSelector } from "../../store/selectors";
 
 // Module 1:
 // * render list of components using 'CourseCard' component for each course
@@ -35,9 +37,10 @@ import { Button } from "../../common/Button/Button";
 //   ** Courses should display amount of CourseCard equal length of courses array.
 //   ** CourseForm should be shown after a click on the "Add new course" button.
 
-export const Courses = ({ coursesList, authorsList }) => {
+export const Courses = () => {
   // write your code here
-
+  const coursesList = useSelector(getCoursesSelector);
+  const authorsList = useSelector(getAuthorsSelector);
   // for EmptyCourseList component container use data-testid="emptyContainer" attribute
   // for button in EmptyCourseList component add data-testid="addCourse" attribute
   const addCourse = () => {
@@ -55,7 +58,7 @@ export const Courses = ({ coursesList, authorsList }) => {
         </Link>
       </div>
       {coursesList.map((course, index) => (
-        <CourseCard course={course} authorsList={authorsList} key={index} />
+        <CourseCard course={course} key={index} />
       ))}
     </>
   );

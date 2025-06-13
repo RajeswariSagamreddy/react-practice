@@ -1,13 +1,17 @@
-import React, { useState } from "react";
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Routes, Route } from "react-router";
 import styles from "./App.module.css";
 import { Header } from "./components/Header/Header";
-import { mockedCoursesList, mockedAuthorsList } from "./constants.js";
 import { Courses } from "./components/Courses/Courses";
 import { CourseInfo } from "./components/CourseInfo/CourseInfo";
 import { CourseForm } from "./components/CourseForm/CourseForm";
 import { Registration } from "./components/Registration/Registration";
 import { Login } from "./components/Login/Login";
+import { getCourses, getAuthors } from "./services";
+import { setCourses } from "./store/slices/coursesSlice";
+import { setAuthors } from "./store/slices/authorsSlice";
+import { getUserTokenSelector } from "./store/selectors";
 
 // Module 1:
 // * use mockedAuthorsList and mockedCoursesList mocked data
@@ -38,24 +42,22 @@ import { Login } from "./components/Login/Login";
 // * get authorized user info by 'user/me' GET request if 'localStorage' contains token
 
 function App() {
-  //   const [isLoggedIn, setIsLoggedIn] = useState(
-  //     () => !!localStorage.getItem("token")
-  //   );
-  const [coursesList, setCoursesList] = useState(mockedCoursesList);
-  const [authorsList, setAuthorsList] = useState(mockedAuthorsList);
-  const createCourse = (course) => {
-    setCoursesList((prevCourses) => [...prevCourses, course]);
-    console.log("New course added:", course);
+  const dispatch = useDispatch();
+  const token = useSelector(getUserTokenSelector);
+  const fetchCourses = async () => {
+    const response = await getCourses();
+    dispatch(setCourses(response.result));
   };
 
-  const createAuthor = (authorName) => {
-    const newAuthor = {
-      id: Date.now().toString(), // Generate unique ID
-      name: authorName,
-    };
-    setAuthorsList((prevAuthors) => [...prevAuthors, newAuthor]);
-    console.log("New author added:", newAuthor);
+  const fetchAuthors = async () => {
+    const response = await getAuthors();
+    dispatch(setAuthors(response.result));
   };
+
+  useEffect(() => {
+    fetchCourses();
+    fetchAuthors();
+  }, []);
 
   return (
     <div className={styles.wrapper}>
@@ -64,28 +66,9 @@ function App() {
         <Route path="/" element={<Login />} />
         <Route path="/registration" element={<Registration />} />
         <Route path="/login" element={<Login />} />
-        <Route
-          path="/courses"
-          element={
-            <Courses coursesList={coursesList} authorsList={authorsList} />
-          }
-        />
-        <Route
-          path="/courses/:courseId"
-          element={
-            <CourseInfo coursesList={coursesList} authorsList={authorsList} />
-          }
-        />
-        <Route
-          path="/courses/add"
-          element={
-            <CourseForm
-              authorsList={authorsList}
-              createCourse={createCourse}
-              createAuthor={createAuthor}
-            />
-          }
-        />
+        <Route path="/courses" element={<Courses />} />
+        <Route path="/courses/:courseId" element={<CourseInfo />} />
+        <Route path="/courses/add" element={<CourseForm />} />
       </Routes>
     </div>
   );

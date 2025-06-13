@@ -19,14 +19,14 @@
 // * use 'setUserData' from 'userSlice.js' to add user's data to store. (DO NOT use 'user/me' [GET] request)
 
 import React, { useState } from "react";
-// import { useDispatch } from "react-redux";
+import { useDispatch } from "react-redux";
 import { useNavigate, Link } from "react-router-dom";
 
 import styles from "./styles.module.css";
 import { login } from "../../services";
 import { Input } from "../../common/Input/Input";
 import { Button } from "../../common/Button/Button";
-// import { setUserData } from "../../store/slices/userSlice";
+import { setUserData } from "../../store/slices/userSlice";
 
 export const Login = () => {
   const [formData, setFormData] = useState({
@@ -35,7 +35,7 @@ export const Login = () => {
   });
   const navigate = useNavigate();
   const [errors, setErrors] = useState({});
-  //    const dispatch = useDispatch();
+  const dispatch = useDispatch();
   const handleChange = (fieldName, value) => {
     setFormData((prevData) => ({
       ...prevData,
@@ -47,14 +47,9 @@ export const Login = () => {
     const newErrors = {};
     if (!formData.email) {
       newErrors.email = "Email is required";
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = "Email is invalid";
     }
-
     if (!formData.password) {
       newErrors.password = "Password is required";
-    } else if (formData.password.length < 6) {
-      newErrors.password = "Password must be at least 6 characters";
     }
     return newErrors;
   };
@@ -64,14 +59,19 @@ export const Login = () => {
     const validationErrors = validate();
     if (Object.keys(validationErrors).length === 0) {
       console.log("Form submitted successfully:", formData);
-      const data = await login(formData);
-      //         dispatch(
-      //             setUserData({
-      //               name: data.user.name, // Assuming API returns user name
-      //               email: data.user.email, // Assuming API returns user email
-      //               token: data.token, // Assuming API returns token
-      //             })
-      //         );
+      const userData = {
+        email: formData.email.target.value,
+        password: formData.password.target.value,
+        name: "Test User",
+      };
+      const data = await login(userData);
+      dispatch(
+        setUserData({
+          name: data.user.name, // Assuming API returns user name
+          email: data.user.email, // Assuming API returns user email
+          token: data.token, // Assuming API returns token
+        })
+      );
       localStorage.setItem("token", data.token);
       navigate("/courses");
     } else {
