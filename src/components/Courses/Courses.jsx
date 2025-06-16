@@ -40,26 +40,33 @@ import { getAuthorsSelector, getCoursesSelector } from "../../store/selectors";
 export const Courses = () => {
   // write your code here
   const coursesList = useSelector(getCoursesSelector);
-//   const authorsList = useSelector(getAuthorsSelector);
+  //   const authorsList = useSelector(getAuthorsSelector);
   // for EmptyCourseList component container use data-testid="emptyContainer" attribute
   // for button in EmptyCourseList component add data-testid="addCourse" attribute
   const addCourse = () => {
     console.log("add course button clicked");
   };
   return (
-    <>
-      <div className={styles.panel}>
-        <Link to="/courses/add">
-          <Button
-            buttonText="ADD NEW COURSE"
-            handleClick={addCourse}
-            data-testid="addCourse"
-          />
-        </Link>
-      </div>
-      {coursesList.map((course, index) => (
-        <CourseCard course={course} key={index} />
-      ))}
-    </>
-  );
+      <>
+        <div className={styles.panel}>
+          <Link to="/courses/add">
+            <Button
+              buttonText="ADD NEW COURSE"
+              handleClick={addCourse}
+              data-testid="addCourse"
+            />
+          </Link>
+        </div>
+
+        {coursesList && coursesList.length > 0 ? (
+          coursesList.map((course) => (
+            <CourseCard course={course} key={course.id} data-testid="courseCard" />
+          ))
+            ) : (
+          <div data-testid="emptyContainer">
+            <h2>No courses available</h2>
+          </div>
+        )}
+      </>
+    );
 };

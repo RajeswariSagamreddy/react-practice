@@ -43,7 +43,7 @@ import { setAuthors } from "./store/slices/authorsSlice";
 
 function App() {
   const dispatch = useDispatch();
-//   const token = useSelector(getUserTokenSelector);
+  //   const token = useSelector(getUserTokenSelector);
   const fetchCourses = async () => {
     const response = await getCourses();
     dispatch(setCourses(response.result));

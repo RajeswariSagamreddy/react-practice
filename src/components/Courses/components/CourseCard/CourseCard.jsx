@@ -47,6 +47,7 @@ import editIcon from "../../../../assets/editButtonIcon.svg";
 import styles from "./styles.module.css";
 import { Button } from "../../../../common/Button/Button";
 import { getAuthorsSelector } from "../../../../store/selectors";
+import { deleteCourse } from "../../../../store/slices/coursesSlice";
 
 export const CourseCard = ({ course }) => {
   const authorsList = useSelector(getAuthorsSelector);
@@ -54,7 +55,7 @@ export const CourseCard = ({ course }) => {
   const showCourse = () => {
     console.log("show course button clicked");
   };
-  const deleteCourse = (courseId) => {
+  const handleDeleteCourse = (courseId) => {
     dispatch(deleteCourse(courseId));
   };
   const editCourse = () => {
@@ -103,9 +104,9 @@ export const CourseCard = ({ course }) => {
           </Link>
           <Button
             buttonText=""
-            handleClick={() => deleteCourse(course.id)}
+            handleClick={() => handleDeleteCourse(course.id)}
             icon={deleteIcon}
-            data-testid="deleteCourse"
+            data-testid="delete"
           />
           <Button
             buttonText=""

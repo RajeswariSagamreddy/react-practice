@@ -44,14 +44,14 @@ export const Login = () => {
   };
 
   const validate = () => {
-    const newErrors = {};
-    if (!formData.email) {
-      newErrors.email = "Email is required";
-    }
-    if (!formData.password) {
-      newErrors.password = "Password is required";
-    }
-    return newErrors;
+      const newErrors = {};
+      if (!formData.email.trim()) {
+        newErrors.email = "Email is required";
+      }
+      if (!formData.password.trim()) {
+        newErrors.password = "Password is required";
+      }
+      return newErrors;
   };
 
   const handleSubmit = async (event) => {
@@ -59,20 +59,20 @@ export const Login = () => {
     const validationErrors = validate();
     if (Object.keys(validationErrors).length === 0) {
       console.log("Form submitted successfully:", formData);
-      const userData = {
-        email: formData.email.target.value,
-        password: formData.password.target.value,
-        name: "Test User",
-      };
-      const data = await login(userData);
-      dispatch(
-        setUserData({
-          name: data.user.name, // Assuming API returns user name
-          email: data.user.email, // Assuming API returns user email
-          token: data.token, // Assuming API returns token
-        })
-      );
+//       const userData = {
+//         email: formData.email.target.value,
+//         password: formData.password.target.value,
+//         name: "Test User",
+//       };
+      const data = await login(formData);
       localStorage.setItem("token", data.token);
+      dispatch(
+          setUserData({
+            name: data.user.name, // Assuming API returns user name
+            email: data.user.email, // Assuming API returns user email
+            token: data.token, // Assuming API returns token
+          })
+      );
       navigate("/courses");
     } else {
       setErrors(validationErrors);

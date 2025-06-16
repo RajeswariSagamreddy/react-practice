@@ -47,7 +47,7 @@
 //   **  CourseForm 'Delete author' button click should delete an author from the course list.
 
 import React, { useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 import styles from "./styles.module.css";
@@ -58,6 +58,7 @@ import { CreateAuthor } from "./components/CreateAuthor/CreateAuthor";
 import { AuthorItem } from "./components/AuthorItem/AuthorItem";
 import { getAuthorsSelector } from "../../store/selectors";
 import { createCourse } from "../../services";
+import { saveAuthor } from "../../store/slices/authorsSlice";
 
 export const CourseForm = ({ setAuthorsList, coursesList }) => {
   const [formData, setFormData] = useState({
@@ -69,6 +70,7 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
   const [selectedAuthors, setSelectedAuthors] = useState([]);
   const navigate = useNavigate();
   const authorsList = useSelector(getAuthorsSelector);
+  const dispatch = useDispatch();
 
   const handleChange = (fieldName, value) => {
     setFormData((prevData) => ({
@@ -109,6 +111,7 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
       id: Date.now().toString(),
       name: author.name,
     };
+    dispatch(saveAuthor(newAuthor));
     setAuthorsList([...authorsList, newAuthor]);
   };
 
@@ -122,7 +125,7 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
     setSelectedAuthors(selectedAuthors.filter((a) => a.id !== author.id));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
 
@@ -132,8 +135,8 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
       duration: formatDuration(parseInt(formData.durationInput)),
       authors: selectedAuthors,
     };
-
-    createCourse(newCourse);
+    const savedCourse = await createCourse(newCourse);
+    dispatch(saveCourse(savedCourse));
     navigate("/courses");
   };
 
@@ -144,7 +147,6 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
         <Input
           placeholderText="Enter title"
           labelText="Title"
-          value={formData.titleInput}
           onChange={(value) => handleChange("titleInput", value)}
           data-testid="titleInput"
         />
@@ -155,12 +157,11 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
         <label>
           Description
           <textarea
-            className={styles.description}
-            value={formData.descriptionTextArea}
-            onChange={(e) =>
-              handleChange("descriptionTextArea", e.target.value)
+            labelText="Description"
+            onChange={(value) =>
+              handleChange("descriptionTextArea", value)
             }
-            placeholder="Enter description"
+            placeholderText="Enter description"
             data-testid="descriptionTextArea"
           />
         </label>
@@ -174,7 +175,6 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
               <Input
                 placeholderText="Enter duration in minutes"
                 labelText="Duration"
-                value={formData.durationInput}
                 onChange={(value) => handleChange("durationInput", value)}
                 data-testid="durationInput"
               />
@@ -223,6 +223,7 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
           <Button
             buttonText="Create/Update Course"
             handleClick={handleSubmit}
+            data-testid="createCourseButton"
           />
           <Button
             buttonText="Cancel"

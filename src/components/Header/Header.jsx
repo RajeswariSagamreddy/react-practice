@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import styles from "./styles.module.css";
 import { Button } from "../../common/Button/Button";
 import { Logo } from "./components/Logo/Logo";
-import store from "../../store/index";
+// import store from "../../store/index";
 import { removeUserData } from "../../store/slices/userSlice";
 import {
   getUserTokenSelector,

@@ -9,7 +9,9 @@ export const coursesSlice = createSlice({
     setCourses: (state, action) => {
       return action.payload;
     },
-    // saveCourse:
+    saveCourse: (state, action) => {
+      state.push(action.payload);
+    },
     deleteCourse: (state, action) => {
       return state.filter((course) => course.id !== action.payload); // Remove course with matching ID
     },
