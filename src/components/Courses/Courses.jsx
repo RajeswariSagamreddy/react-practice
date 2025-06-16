@@ -40,7 +40,7 @@ import { getAuthorsSelector, getCoursesSelector } from "../../store/selectors";
 export const Courses = () => {
   // write your code here
   const coursesList = useSelector(getCoursesSelector);
-  const authorsList = useSelector(getAuthorsSelector);
+//   const authorsList = useSelector(getAuthorsSelector);
   // for EmptyCourseList component container use data-testid="emptyContainer" attribute
   // for button in EmptyCourseList component add data-testid="addCourse" attribute
   const addCourse = () => {

@@ -42,8 +42,7 @@ import {
 //   ** Header should have logo and user's name.
 
 export const Header = () => {
-  const state = store.getState();
-  const authToken = localStorage.getItem("token");
+  const authToken = useSelector(getUserTokenSelector);
   const loggedInUserName = useSelector(getUserNameSelector);
   const navigate = useNavigate();
   const dispatch = useDispatch();

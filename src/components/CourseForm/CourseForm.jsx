@@ -47,14 +47,17 @@
 //   **  CourseForm 'Delete author' button click should delete an author from the course list.
 
 import React, { useState } from "react";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 import styles from "./styles.module.css";
 import { Input } from "../../common/Input/Input";
 import { Button } from "../../common/Button/Button";
-import { formatCreationDate } from "../../helpers";
+// import { formatCreationDate } from "../../helpers";
 import { CreateAuthor } from "./components/CreateAuthor/CreateAuthor";
 import { AuthorItem } from "./components/AuthorItem/AuthorItem";
-import { useNavigate } from "react-router-dom";
+import { getAuthorsSelector } from "../../store/selectors";
+import { createCourse } from "../../services";
 
 export const CourseForm = ({ setAuthorsList, coursesList }) => {
   const [formData, setFormData] = useState({
@@ -65,6 +68,7 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
   const [errors, setErrors] = useState({});
   const [selectedAuthors, setSelectedAuthors] = useState([]);
   const navigate = useNavigate();
+  const authorsList = useSelector(getAuthorsSelector);
 
   const handleChange = (fieldName, value) => {
     setFormData((prevData) => ({
