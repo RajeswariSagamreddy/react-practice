@@ -106,7 +106,7 @@ export const CourseCard = ({ course }) => {
             buttonText=""
             handleClick={() => handleDeleteCourse(course.id)}
             icon={deleteIcon}
-            data-testid="delete"
+            data-testid="deleteCourse"
           />
           <Button
             buttonText=""

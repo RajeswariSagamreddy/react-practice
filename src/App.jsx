@@ -11,7 +11,7 @@ import { Login } from "./components/Login/Login";
 import { getCourses, getAuthors } from "./services";
 import { setCourses } from "./store/slices/coursesSlice";
 import { setAuthors } from "./store/slices/authorsSlice";
-// import { getUserTokenSelector } from "./store/selectors";
+import { getUserTokenSelector } from "./store/selectors";
 
 // Module 1:
 // * use mockedAuthorsList and mockedCoursesList mocked data
@@ -43,7 +43,7 @@ import { setAuthors } from "./store/slices/authorsSlice";
 
 function App() {
   const dispatch = useDispatch();
-  //   const token = useSelector(getUserTokenSelector);
+  const token = useSelector(getUserTokenSelector);
   useEffect(() => {
     const fetchCourses = async () => {
       const response = await getCourses();
@@ -63,7 +63,7 @@ function App() {
     <div className={styles.wrapper}>
       <Header />
       <Routes>
-        <Route path="/" element={<Login />} />
+        <Route path="/" element={token ? <Navigate to="/courses" /> : <Login />} />
         <Route path="/registration" element={<Registration />} />
         <Route path="/login" element={<Login />} />
         <Route path="/courses" element={<Courses />} />

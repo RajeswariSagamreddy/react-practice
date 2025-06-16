@@ -76,20 +76,20 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
   const handleChange = (fieldName, value) => {
     setFormData((prevData) => ({
       ...prevData,
-      [fieldName]: value,
+      [fieldName]: value || "",
     }));
   };
 
   const validate = () => {
     const newErrors = {};
-    if (!formData.titleInput.trim()) {
+    if (!formData.titleInput) {
       newErrors.titleInput = "Title is required";
     }
-    if (!formData.descriptionTextArea.trim()) {
+    if (!formData.descriptionTextArea) {
       newErrors.descriptionTextArea = "Description is required";
     }
     if (
-      !formData.durationInput.trim() ||
+      !formData.durationInput ||
       isNaN(formData.durationInput) ||
       parseInt(formData.durationInput) <= 0
     ) {
@@ -158,9 +158,10 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
         <label>
           Description
           <textarea
-            labelText="Description"
-            onChange={(value) => handleChange("descriptionTextArea", value)}
-            placeholderText="Enter description"
+            onChange={(e) =>
+              handleChange("descriptionTextArea", e.target.value)
+            }
+            className={styles.description}
             data-testid="descriptionTextArea"
           />
         </label>
