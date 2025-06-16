@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { Routes, Route } from "react-router";
 import styles from "./App.module.css";
 import { Header } from "./components/Header/Header";
@@ -44,20 +44,20 @@ import { setAuthors } from "./store/slices/authorsSlice";
 function App() {
   const dispatch = useDispatch();
   //   const token = useSelector(getUserTokenSelector);
-  const fetchCourses = async () => {
-    const response = await getCourses();
-    dispatch(setCourses(response.result));
-  };
-
-  const fetchAuthors = async () => {
-    const response = await getAuthors();
-    dispatch(setAuthors(response.result));
-  };
-
   useEffect(() => {
+    const fetchCourses = async () => {
+      const response = await getCourses();
+      dispatch(setCourses(response.result));
+    };
+
+    const fetchAuthors = async () => {
+      const response = await getAuthors();
+      dispatch(setAuthors(response.result));
+    };
+
     fetchCourses();
     fetchAuthors();
-  }, []);
+  }, [dispatch]);
 
   return (
     <div className={styles.wrapper}>

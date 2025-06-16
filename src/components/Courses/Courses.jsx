@@ -5,7 +5,7 @@ import { useSelector } from "react-redux";
 import styles from "./styles.module.css";
 import { CourseCard } from "./components/CourseCard/CourseCard";
 import { Button } from "../../common/Button/Button";
-import { getAuthorsSelector, getCoursesSelector } from "../../store/selectors";
+import { getCoursesSelector } from "../../store/selectors";
 
 // Module 1:
 // * render list of components using 'CourseCard' component for each course
@@ -47,26 +47,35 @@ export const Courses = () => {
     console.log("add course button clicked");
   };
   return (
-      <>
-        <div className={styles.panel}>
-          <Link to="/courses/add">
-            <Button
-              buttonText="ADD NEW COURSE"
-              handleClick={addCourse}
-              data-testid="addCourse"
-            />
-          </Link>
-        </div>
+    <>
+      <div className={styles.panel}>
+        <Link to="/courses/add">
+          <Button
+            buttonText="ADD NEW COURSE"
+            handleClick={addCourse}
+            data-testid="addCourse"
+          />
+        </Link>
+      </div>
 
-        {coursesList && coursesList.length > 0 ? (
-          coursesList.map((course) => (
-            <CourseCard course={course} key={course.id} data-testid="courseCard" />
-          ))
-            ) : (
-          <div data-testid="emptyContainer">
-            <h2>No courses available</h2>
-          </div>
-        )}
-      </>
-    );
+      {coursesList && coursesList.length > 0 ? (
+        coursesList.map((course) => (
+          <CourseCard
+            course={course}
+            key={course.id}
+            data-testid="courseCard"
+          />
+        ))
+      ) : (
+        <div data-testid="emptyContainer">
+          <h2>No courses available</h2>
+          <Button
+            buttonText="ADD NEW COURSE"
+            handleClick={addCourse}
+            data-testid="addCourse"
+          />
+        </div>
+      )}
+    </>
+  );
 };

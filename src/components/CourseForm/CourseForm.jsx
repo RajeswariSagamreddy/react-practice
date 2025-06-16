@@ -59,6 +59,7 @@ import { AuthorItem } from "./components/AuthorItem/AuthorItem";
 import { getAuthorsSelector } from "../../store/selectors";
 import { createCourse } from "../../services";
 import { saveAuthor } from "../../store/slices/authorsSlice";
+import { saveCourse } from "../../store/slices/coursesSlice";
 
 export const CourseForm = ({ setAuthorsList, coursesList }) => {
   const [formData, setFormData] = useState({
@@ -158,9 +159,7 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
           Description
           <textarea
             labelText="Description"
-            onChange={(value) =>
-              handleChange("descriptionTextArea", value)
-            }
+            onChange={(value) => handleChange("descriptionTextArea", value)}
             placeholderText="Enter description"
             data-testid="descriptionTextArea"
           />
