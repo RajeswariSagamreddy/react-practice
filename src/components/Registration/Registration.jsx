@@ -79,14 +79,14 @@ export const Registration = () => {
           <Input
             placeholderText="Input Text"
             labelText="Email"
-            onChange={(value) => handleChange("email", event.target.value)}
+            onChange={(event) => handleChange("email", event.target.value)}
             data-testid="email"
           />
           {errors.email && <p style={{ color: "red" }}>{errors.email}</p>}
           <Input
             placeholderText="Input Text"
             labelText="Password"
-            onChange={(value) => handleChange("password", event.target.value)}
+            onChange={(event) => handleChange("password", event.target.value)}
             data-testid="password"
           />
           {errors.password && <p style={{ color: "red" }}>{errors.password}</p>}
