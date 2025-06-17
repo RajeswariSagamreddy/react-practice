@@ -76,6 +76,7 @@
     "eslint-plugin-react-hooks": "^4.6.0",
     "husky": "^7.0.4",
     "prettier": "2.5.1",
+    "rimraf": "^6.0.1",
     "svgo": "^2.8.0"
   },
   "jest-junit": {

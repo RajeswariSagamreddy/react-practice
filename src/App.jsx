@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
-import { useDispatch } from "react-redux";
-import { Routes, Route } from "react-router";
+import { useDispatch, useSelector } from "react-redux";
+import { Routes, Route, Navigate } from "react-router";
 import styles from "./App.module.css";
 import { Header } from "./components/Header/Header";
 import { Courses } from "./components/Courses/Courses";
@@ -63,7 +63,10 @@ function App() {
     <div className={styles.wrapper}>
       <Header />
       <Routes>
-        <Route path="/" element={token ? <Navigate to="/courses" /> : <Login />} />
+        <Route
+          path="/"
+          element={token ? <Navigate to="/courses" /> : <Login />}
+        />
         <Route path="/registration" element={<Registration />} />
         <Route path="/login" element={<Login />} />
         <Route path="/courses" element={<Courses />} />
