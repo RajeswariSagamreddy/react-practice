@@ -35,20 +35,16 @@ export const Registration = () => {
   const validate = () => {
     const newErrors = {};
 
-    if (!formData.name) {
+    if (!formData.name.trim()) {
       newErrors.name = "Name is required";
     }
 
-    if (!formData.email) {
+    if (!formData.email.trim()) {
       newErrors.email = "Email is required";
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = "Email is invalid";
     }
 
-    if (!formData.password) {
+    if (!formData.password.trim()) {
       newErrors.password = "Password is required";
-    } else if (formData.password.length < 6) {
-      newErrors.password = "Password must be at least 6 characters";
     }
 
     return newErrors;
@@ -60,8 +56,9 @@ export const Registration = () => {
     if (Object.keys(validationErrors).length === 0) {
       console.log("Form submitted successfully:", formData);
       const data = await createUser(formData);
-      localStorage.setItem("token", data.token);
-      navigate("/login");
+      if (data.successful) navigate("/login");
+      else
+        setErrors({ form: "An unexpected error occurred. Please try again." });
     } else {
       setErrors(validationErrors);
     }
@@ -75,28 +72,28 @@ export const Registration = () => {
           <Input
             placeholderText="Input Text"
             labelText="Name"
-            onChange={(value) => handleChange("name", value)}
+            onChange={(event) => handleChange("name", event.target.value)}
             data-testid="name"
           />
           {errors.name && <p style={{ color: "red" }}>{errors.name}</p>}
           <Input
             placeholderText="Input Text"
             labelText="Email"
-            onChange={(value) => handleChange("email", value)}
+            onChange={(value) => handleChange("email", event.target.value)}
             data-testid="email"
           />
           {errors.email && <p style={{ color: "red" }}>{errors.email}</p>}
           <Input
             placeholderText="Input Text"
             labelText="Password"
-            onChange={(value) => handleChange("password", value)}
+            onChange={(value) => handleChange("password", event.target.value)}
             data-testid="password"
           />
           {errors.password && <p style={{ color: "red" }}>{errors.password}</p>}
           <Button
-            buttonText="Login"
+            buttonText="Register"
             handleClick={handleSubmit}
-            data-testid="login"
+            data-testid="register"
           />
         </form>
         <p>

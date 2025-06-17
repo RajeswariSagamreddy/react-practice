@@ -59,11 +59,6 @@ export const Login = () => {
     const validationErrors = validate();
     if (Object.keys(validationErrors).length === 0) {
       console.log("Form submitted successfully:", formData);
-      //       const userData = {
-      //         email: formData.email.target.value,
-      //         password: formData.password.target.value,
-      //         name: "Test User",
-      //       };
       const data = await login(formData);
       localStorage.setItem("token", data.token);
       dispatch(
@@ -87,14 +82,14 @@ export const Login = () => {
           <Input
             placeholderText="Input Text"
             labelText="Email"
-            onChange={(value) => handleChange("email", value)}
+            onChange={(event) => handleChange("email", event.target.value)}
             data-testid="email"
           />
           {errors.email && <p style={{ color: "red" }}>{errors.email}</p>}
           <Input
             placeholderText="Input Text"
             labelText="Password"
-            onChange={(value) => handleChange("password", value)}
+            onChange={(event) => handleChange("password", event.target.value)}
             data-testid="password"
           />
           {errors.password && <p style={{ color: "red" }}>{errors.password}</p>}

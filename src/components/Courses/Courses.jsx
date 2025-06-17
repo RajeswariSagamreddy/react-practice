@@ -68,7 +68,7 @@ export const Courses = () => {
         ))
       ) : (
         <div data-testid="emptyContainer">
-          <h2>No courses available</h2>
+          <h2>Your List Is Empty</h2>
           <Button
             buttonText="ADD NEW COURSE"
             handleClick={addCourse}

@@ -221,7 +221,7 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
 
         <div className={styles.buttonsContainer}>
           <Button
-            buttonText="Create/Update Course"
+            buttonText="Create Course"
             handleClick={handleSubmit}
             data-testid="createCourseButton"
           />

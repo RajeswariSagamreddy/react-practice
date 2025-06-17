@@ -50,13 +50,8 @@ export const CourseInfo = () => {
     return (
       <div className={styles.container} data-testid="courseInfo">
         <h1>Course Not Found</h1>
-        <Link to="/courses">
-          BACK
-          {/*           <Button */}
-          {/*             buttonText="BACK" */}
-          {/*             handleClick={handleClick} */}
-          {/*             data-testid="onBack" */}
-          {/*           /> */}
+        <Link to="/courses" data-testid="onBack">
+          Back
         </Link>
       </div>
     );
@@ -90,7 +85,9 @@ export const CourseInfo = () => {
           </div>
         </div>
       </div>
-      <Link to="/courses">BACK</Link>
+      <Link to="/courses" data-testid="onBack">
+        Back
+      </Link>
     </div>
   );
 };
