@@ -32,7 +32,7 @@ import React from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 
-import styles from "./Courses.module.css";
+import styles from "./styles.module.css";
 import { getCoursesSelector, getUserRoleSelector } from "../../store/selectors";
 import { Button } from "../../common/Button/Button";
 import { CourseCard } from "./components/CourseCard/CourseCard";
