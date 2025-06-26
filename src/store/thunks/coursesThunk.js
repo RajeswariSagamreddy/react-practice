@@ -1,19 +1,20 @@
 import {
   getCourses,
   createCourse,
-  updateCourse,
-  deleteCourse,
+  updateCourseService,
+  deleteCourseService,
 } from "../../services";
-import { setCourses } from "../slices/coursesSlice";
+import { setCourses, saveCourse, deleteCourse } from "../slices/coursesSlice";
 
 // Create a new course
-export const createCourseThunk = (courseData) => {
+export const createCourseThunk = (courseData, token) => {
   return async function (dispatch) {
     try {
-      const response = await createCourse(courseData); // Call the service to create a course
+      const response = await createCourse(courseData, token); // Call the service to create a course
       if (response.success) {
         // Optionally: Fetch updated courses list after creating a new course
         const updatedCourses = await getCourses();
+        dispatch(saveCourse(updatedCourses.result));
         dispatch(setCourses(updatedCourses.result));
       } else {
         console.error("Failed to create course:", response.message);
@@ -28,7 +29,7 @@ export const createCourseThunk = (courseData) => {
 export const updateCourseThunk = (courseId, courseData) => {
   return async function (dispatch) {
     try {
-      const response = await updateCourse(courseId, courseData); // Call the service to update a course
+      const response = await updateCourseService(courseId, courseData); // Call the service to update a course
       if (response.success) {
         // Optionally: Fetch updated courses list after updating the course
         const updatedCourses = await getCourses();
@@ -43,10 +44,10 @@ export const updateCourseThunk = (courseId, courseData) => {
 };
 
 // Delete a course
-export const deleteCourseThunk = (courseId) => {
+export const deleteCourseThunk = (courseId, token) => {
   return async function (dispatch) {
     try {
-      const response = await deleteCourse(courseId); // Call the service to delete a course
+      const response = await deleteCourseService(courseId, token); // Call the service to delete a course
       if (response.success) {
         // Optionally: Fetch updated courses list after deleting the course
         dispatch(deleteCourse(courseId));

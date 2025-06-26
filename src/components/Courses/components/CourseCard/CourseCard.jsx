@@ -46,19 +46,20 @@ import editIcon from "../../../../assets/editButtonIcon.svg";
 
 import styles from "./styles.module.css";
 import { Button } from "../../../../common/Button/Button";
-import { getAuthorsSelector } from "../../../../store/selectors";
+import {
+  getAuthorsSelector,
+  getUserTokenSelector,
+} from "../../../../store/selectors";
 import { deleteCourseThunk } from "../../../../store/thunks/coursesThunk";
 
 export const CourseCard = ({ course }) => {
   const authorsList = useSelector(getAuthorsSelector);
+  const token = useSelector(getUserTokenSelector);
   const showCourse = () => {
     console.log("show course button clicked");
   };
   const handleDeleteCourse = (courseId) => {
-    deleteCourseThunk(courseId);
-  };
-  const editCourse = () => {
-    console.log("edit course button clicked");
+    deleteCourseThunk(courseId, token);
   };
 
   const getAuthorsFromList = (courseAuthorsList, allAuthors) => {
@@ -107,12 +108,9 @@ export const CourseCard = ({ course }) => {
             icon={deleteIcon}
             data-testid="deleteCourse"
           />
-          <Button
-            buttonText=""
-            icon={editIcon}
-            handleClick={editCourse}
-            data-testid="updateCourse"
-          />
+          <Link to={`/courses/update/${course.id}`}>
+            <Button buttonText="" icon={editIcon} data-testid="updateCourse" />
+          </Link>
         </div>
       </div>
     </div>

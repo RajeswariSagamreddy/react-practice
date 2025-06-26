@@ -61,9 +61,9 @@ export const getCurrentUser = async () => {
   return await response.json();
 };
 
-export const updateCourse = async (courseId, courseData) => {
+export const updateCourseService = async (courseId, courseData) => {
   // write your code here
-  const response = await fetch("http://localhost:4000/courses/{courseId}", {
+  const response = await fetch(`http://localhost:4000/courses/${courseId}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
@@ -85,23 +85,25 @@ export const logout = async (token) => {
   return await response.json();
 };
 
-export const deleteCourse = async (courseId) => {
+export const deleteCourseService = async (courseId, token) => {
   // write your code here
   const response = await fetch("http://localhost:4000/courses/{courseId}", {
     method: "DELETE",
     headers: {
       "Content-Type": "application/json",
+      Authorization: token,
     },
   });
   return await response.json();
 };
 
-export const createCourse = async (courseData) => {
+export const createCourse = async (courseData, token) => {
   // write your code here
   const response = await fetch("http://localhost:4000/courses/add", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      Authorization: token,
     },
     body: JSON.stringify(courseData),
   });
@@ -120,11 +122,12 @@ export const createAuthor = async (authorData) => {
   return await response.json();
 };
 
-export const getUserInfo = async () => {
+export const getUserInfo = async (token) => {
   const response = await fetch("http://localhost:4000/users/me", {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
+      Authorization: token,
     },
   });
   if (response.ok) return await response.json();
