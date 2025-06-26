@@ -37,7 +37,7 @@
 
 import React from "react";
 import { Link } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 
 import { getCourseDuration, formatCreationDate } from "../../../../helpers";
 
@@ -47,16 +47,15 @@ import editIcon from "../../../../assets/editButtonIcon.svg";
 import styles from "./styles.module.css";
 import { Button } from "../../../../common/Button/Button";
 import { getAuthorsSelector } from "../../../../store/selectors";
-import { deleteCourse } from "../../../../store/slices/coursesSlice";
+import { deleteCourseThunk } from "../../../../store/thunks/coursesThunk";
 
 export const CourseCard = ({ course }) => {
   const authorsList = useSelector(getAuthorsSelector);
-  const dispatch = useDispatch();
   const showCourse = () => {
     console.log("show course button clicked");
   };
   const handleDeleteCourse = (courseId) => {
-    dispatch(deleteCourse(courseId));
+    deleteCourseThunk(courseId);
   };
   const editCourse = () => {
     console.log("edit course button clicked");

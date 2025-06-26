@@ -27,6 +27,7 @@ import { login } from "../../services";
 import { Input } from "../../common/Input/Input";
 import { Button } from "../../common/Button/Button";
 import { setUserData } from "../../store/slices/userSlice";
+// import { getUserThunk } from "../../store/thunks/userThunk";
 
 export const Login = () => {
   const [formData, setFormData] = useState({
@@ -60,12 +61,13 @@ export const Login = () => {
     if (Object.keys(validationErrors).length === 0) {
       console.log("Form submitted successfully:", formData);
       const data = await login(formData);
-      localStorage.setItem("token", data.token);
+      const token = data.result.substring(7, data.result.length);
+      localStorage.setItem("token", token);
       dispatch(
         setUserData({
           name: data.user.name, // Assuming API returns user name
           email: data.user.email, // Assuming API returns user email
-          token: data.token, // Assuming API returns token
+          token: token, // Assuming API returns token
         })
       );
       navigate("/courses");

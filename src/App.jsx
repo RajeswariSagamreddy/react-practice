@@ -8,10 +8,11 @@ import { CourseInfo } from "./components/CourseInfo/CourseInfo";
 import { CourseForm } from "./components/CourseForm/CourseForm";
 import { Registration } from "./components/Registration/Registration";
 import { Login } from "./components/Login/Login";
-import { getCourses, getAuthors } from "./services";
-import { setCourses } from "./store/slices/coursesSlice";
-import { setAuthors } from "./store/slices/authorsSlice";
 import { getUserTokenSelector } from "./store/selectors";
+import { PrivateRoute } from "./components/PrivateRoute/PrivateRoute";
+import { getCoursesThunk } from "./store/thunks/coursesThunk";
+import { getAuthorsThunk } from "./store/thunks/authorsThunk";
+import { getUserThunk } from "./store/thunks/userThunk";
 
 // Module 1:
 // * use mockedAuthorsList and mockedCoursesList mocked data
@@ -45,19 +46,12 @@ function App() {
   const dispatch = useDispatch();
   const token = useSelector(getUserTokenSelector);
   useEffect(() => {
-    const fetchCourses = async () => {
-      const response = await getCourses();
-      dispatch(setCourses(response.result));
-    };
-
-    const fetchAuthors = async () => {
-      const response = await getAuthors();
-      dispatch(setAuthors(response.result));
-    };
-
-    fetchCourses();
-    fetchAuthors();
-  }, [dispatch]);
+    if (token) {
+      dispatch(getUserThunk());
+      dispatch(getCoursesThunk());
+      dispatch(getAuthorsThunk());
+    }
+  }, [dispatch, token]);
 
   return (
     <div className={styles.wrapper}>
@@ -71,7 +65,22 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/courses" element={<Courses />} />
         <Route path="/courses/:courseId" element={<CourseInfo />} />
-        <Route path="/courses/add" element={<CourseForm />} />
+        <Route
+          path="/courses/update/:courseId"
+          element={
+            <PrivateRoute requiredRole="admin" redirectTo="/courses">
+              <CourseForm />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/courses/add"
+          element={
+            <PrivateRoute requiredRole="admin" redirectTo="/courses">
+              <CourseForm />
+            </PrivateRoute>
+          }
+        />
       </Routes>
     </div>
   );

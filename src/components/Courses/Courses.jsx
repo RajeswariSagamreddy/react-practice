@@ -1,12 +1,3 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
-
-import styles from "./styles.module.css";
-import { CourseCard } from "./components/CourseCard/CourseCard";
-import { Button } from "../../common/Button/Button";
-import { getCoursesSelector } from "../../store/selectors";
-
 // Module 1:
 // * render list of components using 'CourseCard' component for each course
 // * render 'ADD NEW COURSE' button (reuse Button component)
@@ -37,43 +28,58 @@ import { getCoursesSelector } from "../../store/selectors";
 //   ** Courses should display amount of CourseCard equal length of courses array.
 //   ** CourseForm should be shown after a click on the "Add new course" button.
 
+import React from "react";
+import { useSelector } from "react-redux";
+import { Link } from "react-router-dom";
+
+import styles from "./Courses.module.css";
+import { getCoursesSelector, getUserRoleSelector } from "../../store/selectors";
+import { Button } from "../../common/Button/Button";
+import { CourseCard } from "./components/CourseCard/CourseCard";
+
 export const Courses = () => {
-  // write your code here
   const coursesList = useSelector(getCoursesSelector);
-  //   const authorsList = useSelector(getAuthorsSelector);
-  // for EmptyCourseList component container use data-testid="emptyContainer" attribute
-  // for button in EmptyCourseList component add data-testid="addCourse" attribute
-  const addCourse = () => {
-    console.log("add course button clicked");
-  };
+  const userRole = useSelector(getUserRoleSelector); // Get user role
+
   return (
     <>
-      <div className={styles.panel}>
-        <Link to="/courses/add">
-          <Button
-            buttonText="ADD NEW COURSE"
-            handleClick={addCourse}
-            data-testid="addCourse"
-          />
-        </Link>
-      </div>
-
       {coursesList && coursesList.length > 0 ? (
-        coursesList.map((course) => (
-          <CourseCard
-            course={course}
-            key={course.id}
-            data-testid="courseCard"
-          />
-        ))
+        <>
+          {/* Add Course Button (only for admin users) */}
+          {userRole === "admin" && (
+            <div className={styles.panel}>
+              <Link to="/courses/add" data-testid="addCourse">
+                <Button buttonText="ADD NEW COURSE" />
+              </Link>
+            </div>
+          )}
+
+          {/* Render List of Courses */}
+          <div className={styles.coursesContainer}>
+            {coursesList.map((course) => (
+              <CourseCard
+                course={course}
+                key={course.id}
+                data-testid="courseCard"
+              />
+            ))}
+          </div>
+        </>
       ) : (
-        <div data-testid="emptyContainer">
+        // Empty Courses List
+        <div data-testid="emptyContainer" className={styles.emptyContainer}>
           <h2>Your List Is Empty</h2>
-          <Button
-            buttonText="ADD NEW COURSE"
-            handleClick={addCourse}
-            data-testid="addCourse"
-          />
+          {/* Show permissions info if user is not an admin */}
+          {userRole !== "admin" && (
+            <p>You do not have permissions to add a course.</p>
+          )}
+
+          {/* Add Course Button (visible only for admin users) */}
+          {userRole === "admin" && (
+            <Link to="/courses/add" data-testid="addCourse">
+              <Button buttonText="ADD NEW COURSE" />
+            </Link>
+          )}
         </div>
       )}
     </>

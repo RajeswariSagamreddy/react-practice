@@ -1,12 +1,11 @@
 import React from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 import styles from "./styles.module.css";
 import { Button } from "../../common/Button/Button";
 import { Logo } from "./components/Logo/Logo";
-// import store from "../../store/index";
-import { removeUserData } from "../../store/slices/userSlice";
+import { logoutThunk } from "../../store/thunks/userThunk";
 import {
   getUserTokenSelector,
   getUserNameSelector,
@@ -45,10 +44,9 @@ export const Header = () => {
   const authToken = useSelector(getUserTokenSelector);
   const loggedInUserName = useSelector(getUserNameSelector);
   const navigate = useNavigate();
-  const dispatch = useDispatch();
   const logoutClick = () => {
     console.log("logout button clicked");
-    dispatch(removeUserData());
+    logoutThunk(authToken);
     localStorage.removeItem("token");
     navigate("/login");
   };

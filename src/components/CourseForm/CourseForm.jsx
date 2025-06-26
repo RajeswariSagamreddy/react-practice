@@ -46,22 +46,23 @@
 //   **  CourseForm 'Add author' button click should add an author to the course authors list.
 //   **  CourseForm 'Delete author' button click should delete an author from the course list.
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 import styles from "./styles.module.css";
 import { Input } from "../../common/Input/Input";
 import { Button } from "../../common/Button/Button";
-// import { formatCreationDate } from "../../helpers";
 import { CreateAuthor } from "./components/CreateAuthor/CreateAuthor";
 import { AuthorItem } from "./components/AuthorItem/AuthorItem";
-import { getAuthorsSelector } from "../../store/selectors";
-import { createCourse } from "../../services";
-import { saveAuthor } from "../../store/slices/authorsSlice";
-import { saveCourse } from "../../store/slices/coursesSlice";
+import { getAuthorsSelector, getCoursesSelector } from "../../store/selectors";
+import {
+  createCourseThunk,
+  updateCourseThunk,
+} from "../../store/thunks/coursesThunk";
+import { createAuthorThunk } from "../../store/thunks/authorsThunk";
 
-export const CourseForm = ({ setAuthorsList, coursesList }) => {
+export const CourseForm = () => {
   const [formData, setFormData] = useState({
     titleInput: "",
     descriptionTextArea: "",
@@ -70,8 +71,25 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
   const [errors, setErrors] = useState({});
   const [selectedAuthors, setSelectedAuthors] = useState([]);
   const navigate = useNavigate();
-  const authorsList = useSelector(getAuthorsSelector);
   const dispatch = useDispatch();
+  const authorsList = useSelector(getAuthorsSelector);
+  const coursesList = useSelector(getCoursesSelector);
+  const { courseId } = useParams();
+
+  useEffect(() => {
+    if (courseId) {
+      // Update mode: Prefill the form with course data
+      const courseToEdit = coursesList.find((course) => course.id === courseId);
+      if (courseToEdit) {
+        setFormData({
+          titleInput: courseToEdit.title,
+          descriptionTextArea: courseToEdit.description,
+          durationInput: courseToEdit.duration.toString(),
+        });
+        setSelectedAuthors(courseToEdit.authors);
+      }
+    }
+  }, [courseId, coursesList]);
 
   const handleChange = (fieldName, value) => {
     setFormData((prevData) => ({
@@ -82,14 +100,14 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
 
   const validate = () => {
     const newErrors = {};
-    if (!formData.titleInput) {
+    if (!formData.titleInput.trim()) {
       newErrors.titleInput = "Title is required";
     }
-    if (!formData.descriptionTextArea) {
+    if (!formData.descriptionTextArea.trim()) {
       newErrors.descriptionTextArea = "Description is required";
     }
     if (
-      !formData.durationInput ||
+      !formData.durationInput.trim() ||
       isNaN(formData.durationInput) ||
       parseInt(formData.durationInput) <= 0
     ) {
@@ -107,13 +125,16 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
       .padStart(2, "0")}`;
   };
 
-  const onCreateAuthor = (author) => {
+  const onCreateAuthor = async (author) => {
     const newAuthor = {
-      id: Date.now().toString(),
       name: author.name,
     };
-    dispatch(saveAuthor(newAuthor));
-    setAuthorsList([...authorsList, newAuthor]);
+    try {
+      const savedAuthor = await dispatch(createAuthorThunk(newAuthor)).unwrap();
+      setSelectedAuthors([...selectedAuthors, savedAuthor]);
+    } catch (error) {
+      console.error("Error creating author:", error);
+    }
   };
 
   const handleAddAuthor = (author) => {
@@ -130,25 +151,36 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
     e.preventDefault();
     if (!validate()) return;
 
-    const newCourse = {
+    const courseData = {
       title: formData.titleInput,
       description: formData.descriptionTextArea,
-      duration: formatDuration(parseInt(formData.durationInput)),
-      authors: selectedAuthors,
+      duration: parseInt(formData.durationInput),
+      authors: selectedAuthors.map((author) => author.id),
     };
-    const savedCourse = await createCourse(newCourse);
-    dispatch(saveCourse(savedCourse));
-    navigate("/courses");
+
+    try {
+      if (courseId) {
+        // Update mode
+        await dispatch(updateCourseThunk({ courseId, courseData })).unwrap();
+      } else {
+        // Create mode
+        await dispatch(createCourseThunk(courseData)).unwrap();
+      }
+      navigate("/courses"); // Navigate back to courses list
+    } catch (error) {
+      console.error("Error saving course:", error);
+    }
   };
 
   return (
     <div className={styles.container}>
-      <h2>Course Edit/Create Page</h2>
+      <h2>{courseId ? "Update Course" : "Create Course"}</h2>
       <form onSubmit={handleSubmit}>
         <Input
           placeholderText="Enter title"
           labelText="Title"
-          onChange={(value) => handleChange("titleInput", value)}
+          value={formData.titleInput}
+          onChange={(event) => handleChange("titleInput", event.target.value)}
           data-testid="titleInput"
         />
         {errors.titleInput && (
@@ -158,6 +190,7 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
         <label>
           Description
           <textarea
+            value={formData.descriptionTextArea}
             onChange={(e) =>
               handleChange("descriptionTextArea", e.target.value)
             }
@@ -175,7 +208,10 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
               <Input
                 placeholderText="Enter duration in minutes"
                 labelText="Duration"
-                onChange={(value) => handleChange("durationInput", value)}
+                value={formData.durationInput}
+                onChange={(event) =>
+                  handleChange("durationInput", event.target.value)
+                }
                 data-testid="durationInput"
               />
               {errors.durationInput && (
@@ -221,9 +257,9 @@ export const CourseForm = ({ setAuthorsList, coursesList }) => {
 
         <div className={styles.buttonsContainer}>
           <Button
-            buttonText="Create Course"
+            buttonText={courseId ? "Update Course" : "Create Course"}
             handleClick={handleSubmit}
-            data-testid="createCourseButton"
+            data-testid="submitCourseButton"
           />
           <Button
             buttonText="Cancel"
