@@ -55,7 +55,11 @@ import { Input } from "../../common/Input/Input";
 import { Button } from "../../common/Button/Button";
 import { CreateAuthor } from "./components/CreateAuthor/CreateAuthor";
 import { AuthorItem } from "./components/AuthorItem/AuthorItem";
-import { getAuthorsSelector, getCoursesSelector } from "../../store/selectors";
+import {
+  getAuthorsSelector,
+  getCoursesSelector,
+  getUserTokenSelector,
+} from "../../store/selectors";
 import {
   createCourseThunk,
   updateCourseThunk,
@@ -75,6 +79,7 @@ export const CourseForm = () => {
   const authorsList = useSelector(getAuthorsSelector);
   const coursesList = useSelector(getCoursesSelector);
   const { courseId } = useParams();
+  const token = useSelector(getUserTokenSelector);
 
   useEffect(() => {
     if (courseId) {
@@ -161,7 +166,9 @@ export const CourseForm = () => {
     try {
       if (courseId) {
         // Update mode
-        await dispatch(updateCourseThunk({ courseId, courseData })).unwrap();
+        await dispatch(
+          updateCourseThunk({ courseId, courseData, token })
+        ).unwrap();
       } else {
         // Create mode
         await dispatch(createCourseThunk(courseData)).unwrap();
@@ -259,7 +266,7 @@ export const CourseForm = () => {
           <Button
             buttonText={courseId ? "Update Course" : "Create Course"}
             handleClick={handleSubmit}
-            data-testid="submitCourseButton"
+            data-testid="createCourseButton"
           />
           <Button
             buttonText="Cancel"

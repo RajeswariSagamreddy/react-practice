@@ -15,7 +15,15 @@ export const coursesSlice = createSlice({
     deleteCourse: (state, action) => {
       return state.filter((course) => course.id !== action.payload); // Remove course with matching ID
     },
-    // updateCourse:
+    updateCourse: (state, action) => {
+      const updatedCourse = action.payload; // The updated course object
+      const index = state.findIndex((course) => course.id === updatedCourse.id);
+
+      if (index !== -1) {
+        // Update the course at the found index
+        state[index] = updatedCourse;
+      }
+    },
   },
 });
 

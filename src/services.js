@@ -61,12 +61,13 @@ export const getCurrentUser = async () => {
   return await response.json();
 };
 
-export const updateCourseService = async (courseId, courseData) => {
+export const updateCourseService = async (courseId, courseData, token) => {
   // write your code here
   const response = await fetch(`http://localhost:4000/courses/${courseId}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
+      "Authorization": token,
     },
     body: JSON.stringify(courseData),
   });
@@ -79,7 +80,7 @@ export const logout = async (token) => {
     method: "DELETE",
     headers: {
       "Content-Type": "application/json",
-      Authorization: token,
+      "Authorization": token,
     },
   });
   return await response.json();
@@ -87,11 +88,11 @@ export const logout = async (token) => {
 
 export const deleteCourseService = async (courseId, token) => {
   // write your code here
-  const response = await fetch("http://localhost:4000/courses/{courseId}", {
+  const response = await fetch(`http://localhost:4000/courses/${courseId}`, {
     method: "DELETE",
     headers: {
       "Content-Type": "application/json",
-      Authorization: token,
+      "Authorization": token,
     },
   });
   return await response.json();
@@ -103,7 +104,7 @@ export const createCourse = async (courseData, token) => {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: token,
+      "Authorization": token,
     },
     body: JSON.stringify(courseData),
   });
@@ -127,7 +128,7 @@ export const getUserInfo = async (token) => {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
-      Authorization: token,
+      "Authorization": token,
     },
   });
   if (response.ok) return await response.json();

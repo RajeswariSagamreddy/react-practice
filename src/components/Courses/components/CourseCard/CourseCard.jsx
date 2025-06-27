@@ -49,15 +49,14 @@ import { Button } from "../../../../common/Button/Button";
 import {
   getAuthorsSelector,
   getUserTokenSelector,
+  getUserRoleSelector,
 } from "../../../../store/selectors";
 import { deleteCourseThunk } from "../../../../store/thunks/coursesThunk";
 
 export const CourseCard = ({ course }) => {
   const authorsList = useSelector(getAuthorsSelector);
   const token = useSelector(getUserTokenSelector);
-  const showCourse = () => {
-    console.log("show course button clicked");
-  };
+  const userRole = useSelector(getUserRoleSelector);
   const handleDeleteCourse = (courseId) => {
     deleteCourseThunk(courseId, token);
   };
@@ -98,19 +97,27 @@ export const CourseCard = ({ course }) => {
           <Link to={`/courses/${course.id}`}>
             <Button
               buttonText="SHOW COURSE"
-              handleClick={showCourse}
               data-testid={`show-course-button-${course.id}`}
             />
           </Link>
-          <Button
-            buttonText=""
-            handleClick={() => handleDeleteCourse(course.id)}
-            icon={deleteIcon}
-            data-testid="deleteCourse"
-          />
-          <Link to={`/courses/update/${course.id}`}>
-            <Button buttonText="" icon={editIcon} data-testid="updateCourse" />
-          </Link>
+
+          {userRole === "admin" && (
+            <>
+              <Button
+                buttonText=""
+                handleClick={() => handleDeleteCourse(course.id)}
+                icon={deleteIcon}
+                data-testid="deleteCourse"
+              />
+              <Link to={`/courses/update/${course.id}`}>
+                <Button
+                  buttonText=""
+                  icon={editIcon}
+                  data-testid="updateCourse"
+                />
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </div>

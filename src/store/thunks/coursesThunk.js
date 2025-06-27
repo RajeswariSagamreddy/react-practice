@@ -4,7 +4,12 @@ import {
   updateCourseService,
   deleteCourseService,
 } from "../../services";
-import { setCourses, saveCourse, deleteCourse } from "../slices/coursesSlice";
+import {
+  setCourses,
+  saveCourse,
+  deleteCourse,
+  updateCourse,
+} from "../slices/coursesSlice";
 
 // Create a new course
 export const createCourseThunk = (courseData, token) => {
@@ -26,13 +31,14 @@ export const createCourseThunk = (courseData, token) => {
 };
 
 // Update an existing course
-export const updateCourseThunk = (courseId, courseData) => {
+export const updateCourseThunk = (courseId, courseData, token) => {
   return async function (dispatch) {
     try {
-      const response = await updateCourseService(courseId, courseData); // Call the service to update a course
+      const response = await updateCourseService(courseId, courseData, token); // Call the service to update a course
       if (response.success) {
         // Optionally: Fetch updated courses list after updating the course
         const updatedCourses = await getCourses();
+        dispatch(updateCourse(updatedCourses.result));
         dispatch(setCourses(updatedCourses.result));
       } else {
         console.error("Failed to update course:", response.message);

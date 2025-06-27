@@ -10,22 +10,24 @@
 // Remove 'onCreateAuthor' from props => use 'dispatch' and 'saveAuthor' from 'authorsSlice.js' to save new author to the store
 
 import React, { useState } from "react";
+import { useDispatch } from "react-redux";
 
 import styles from "./styles.module.css";
 import { Input } from "../../../../common/Input/Input";
 import { Button } from "../../../../common/Button/Button";
+import { createAuthorThunk } from "../../../../store/thunks/authorsThunk";
 
-export const CreateAuthor = ({ onCreateAuthor }) => {
+export const CreateAuthor = () => {
   const [authorName, setAuthorName] = useState("");
+  const dispatch = useDispatch();
 
   const handleCreateAuthor = () => {
     if (!authorName.trim()) {
       alert("Please enter an author name.");
       return;
     }
-    const newAuthor = onCreateAuthor({ name: authorName });
+    dispatch(createAuthorThunk({ name: authorName }));
     setAuthorName("");
-    console.log("Returned author info:", newAuthor);
   };
 
   return (
